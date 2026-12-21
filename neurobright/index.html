@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroBright</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="NeuroBright">
+<meta name="theme-color" content="#14807A">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F2F8F7;color:#173B3A;font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .card{width:100%;max-width:380px;margin:24px;padding:28px 24px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(20,128,122,.12);text-align:center;border-top:5px solid #14807A}
+  img{width:88px;height:88px;border-radius:20px}
+  h1{margin:14px 0 2px;font-size:22px}
+  .tag{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#E39B2D}
+  p{margin:6px 0;color:#5F6F6E;font-size:15px}
+  .btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+  .pri{background:#14807A;color:#fff}
+  .sec{background:#FDF1DE;color:#A86A12}
+  .steps{text-align:left;margin-top:14px;padding:12px 14px;background:#F7FBFA;border-radius:12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="icon-180.png" alt="">
+  <h1>NeuroBright</h1>
+  <div class="tag">THERAPY &amp; LEARNING CENTER</div>
+  <p>Open the system, or add it to your Home Screen.</p>
+  <a class="btn pri" id="open">Open System</a>
+  <button class="btn sec" id="prep" type="button">Add to Home Screen</button>
+  <div class="steps" id="steps" hidden>
+    <b>Almost done:</b><br>
+    iPhone: tap <b>Share</b> → <b>Add to Home Screen</b> → <b>Add</b>.<br>
+    Android: tap <b>⋮</b> → <b>Add to Home screen</b>.
+  </div>
+</div>
+<script>
+const APP_URL = 'https://script.google.com/macros/s/AKfycbwX7kQoKOCNnuyZ2d_GzOFoD-LF0P4L8DJJgLrnMHEOeWfoMIlSb9JccTbKP96ILRm1/exec';
+document.getElementById('open').href = APP_URL;
+if (new URLSearchParams(location.search).get('app') === '1') location.replace(APP_URL);
+document.getElementById('prep').addEventListener('click', function () {
+  history.replaceState(null, '', location.pathname + '?app=1');
+  document.getElementById('steps').hidden = false;
+});
+</script>
+</body>
+</html>
